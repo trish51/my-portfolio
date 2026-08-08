@@ -1,0 +1,196 @@
+/* ============================================================
+   CAROUSEL.JS
+   The coverflow carousel used by "Disciplines" and "More".
+   Handles: infinite symmetric looping (by cloning the edge
+   cards so the item opposite the active one appears mirrored
+   on both sides), drag/swipe, click-to-select, keyboard arrows,
+   and a draggable dot scrubber.
+
+   This file only defines the Carousel class — it isn't
+   instantiated here. See main.js for
+     new Carousel(document.getElementById('s1-carousel'), {...})
+
+   Depends on: piecewise() from utils.js, bindCardFX() from
+   card-effects.js. Load this file after both.
+   ============================================================ */
+
+class Carousel {
+  constructor(root, opts = {}) {
+    this.root = root;
+    const realSlides = Array.from(root.children).filter((el) => el.classList.contains('slide'));
+    realSlides.forEach((s, i) => { s.dataset.real = i; });
+    this.n = realSlides.length;
+    this.spacing = opts.spacing || 200;
+    this.dotsWrap = opts.dotsWrap;
+    this.loop = this.n >= 3;
+    this.K = this.loop ? Math.min(2, this.n - 1) : 0;
+
+    if (this.loop) {
+      // Clone the last K and first K real slides so the item opposite the
+      // active one is always mirrored on BOTH far edges — without this,
+      // an even-count carousel looks lopsided (more cards on one side).
+      const firstReal = realSlides[0];
+      const prepend = realSlides.slice(this.n - this.K).map((s, i) => this.cloneSlide(s, this.n - this.K + i));
+      const append = realSlides.slice(0, this.K).map((s, i) => this.cloneSlide(s, i));
+      prepend.forEach((c) => root.insertBefore(c, firstReal));
+      append.forEach((c) => root.appendChild(c));
+      this.slides = Array.from(root.children).filter((el) => el.classList.contains('slide'));
+    } else {
+      this.slides = realSlides;
+    }
+
+    this.position = this.K;
+    this.active = 0;
+    if (this.dotsWrap) this.buildDots();
+
+    this.bindDragSource(this.root, this.spacing);
+    if (this.dotsWrap) this.bindDragSource(this.dotsWrap, 55);
+
+    this.root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); this.setActiveReal(this.active - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); this.setActiveReal(this.active + 1); }
+    });
+
+    this.render();
+  }
+
+  cloneSlide(sourceSlide, realIndex) {
+    const clone = sourceSlide.cloneNode(true);
+    clone.dataset.real = realIndex;
+    clone.setAttribute('aria-hidden', 'true');
+    const card = clone.querySelector('.card');
+    if (card) {
+      card.setAttribute('tabindex', '-1');
+      bindCardFX(card);
+    }
+    return clone;
+  }
+
+  wrapReal(x) { return ((x % this.n) + this.n) % this.n; }
+
+  render() {
+    this.slides.forEach((slide, idx) => {
+      const d = idx - this.position;
+      const ad = Math.abs(d);
+      const x = d * this.spacing;
+      const scale = piecewise(ad, [[0, 1], [1, 0.82], [2, 0.64], [3, 0.5]]);
+      const opacity = piecewise(ad, [[0, 1], [1, 0.5], [2, 0.15], [2.5, 0]]);
+      const blur = ad >= 1.6 ? Math.min((ad - 1.6) * 5, 4) : 0;
+      slide.style.transform = `translate(-50%,-50%) translateX(${x}px) scale(${scale})`;
+      slide.style.opacity = Math.max(0, opacity);
+      slide.style.filter = blur > 0.1 ? `blur(${blur}px)` : '';
+      slide.style.zIndex = Math.round(100 - ad * 10);
+      slide.style.pointerEvents = ad < 2.1 ? 'auto' : 'none';
+      slide.style.visibility = opacity <= 0.02 ? 'hidden' : 'visible';
+      slide.classList.toggle('is-active', ad < 0.5);
+    });
+    if (this.dots) {
+      const nearestExt = Math.round(this.position);
+      const nearestReal = this.loop ? this.wrapReal(nearestExt - this.K) : nearestExt;
+      this.dots.forEach((dot, i) => dot.classList.toggle('active', i === nearestReal));
+    }
+  }
+
+  buildDots() {
+    this.dotsWrap.innerHTML = '';
+    this.dots = Array.from({ length: this.n }, () => {
+      const b = document.createElement('span');
+      b.className = 'dot';
+      this.dotsWrap.appendChild(b);
+      return b;
+    });
+  }
+
+  settle() {
+    let targetExt = Math.round(this.position);
+    targetExt = Math.max(0, Math.min(this.slides.length - 1, targetExt));
+    this.position = targetExt;
+    this.active = this.loop ? this.wrapReal(targetExt - this.K) : targetExt;
+    this.render();
+    clearTimeout(this._normTimer);
+    this._normTimer = setTimeout(() => this.normalizeInstant(), 520);
+  }
+
+  setActiveReal(realIdx) {
+    realIdx = this.wrapReal(realIdx);
+    if (!this.loop) {
+      this.position = realIdx; this.active = realIdx; this.render();
+      return;
+    }
+    const { K, n } = this;
+    const candidates = [K + realIdx, K + realIdx - n, K + realIdx + n];
+    let best = candidates[0], bestDist = Infinity;
+    candidates.forEach((c) => { const dist = Math.abs(c - this.position); if (dist < bestDist) { bestDist = dist; best = c; } });
+    this.position = best;
+    this.active = realIdx;
+    this.render();
+    clearTimeout(this._normTimer);
+    this._normTimer = setTimeout(() => this.normalizeInstant(), 520);
+  }
+
+  // After the visible snap-to-active animation finishes, silently
+  // teleport position by ±n if it's sitting in "clone territory" —
+  // invisible to the eye since clones are pixel-identical to the
+  // real card they represent. This is what makes the loop infinite.
+  normalizeInstant() {
+    if (!this.loop) return;
+    const { K, n } = this;
+    let shifted = false;
+    if (this.position < K) { this.position += n; shifted = true; }
+    else if (this.position >= K + n) { this.position -= n; shifted = true; }
+    if (shifted) {
+      this.slides.forEach((s) => { s.style.transition = 'none'; });
+      this.render();
+      void this.root.offsetWidth;
+      requestAnimationFrame(() => { this.slides.forEach((s) => { s.style.transition = ''; }); });
+    }
+  }
+
+  bindDragSource(el, pxPerStep) {
+    let dragging = false, startX = 0, startPos = 0, moved = false, downSlide = null;
+    el.addEventListener('pointerdown', (e) => {
+      dragging = true; moved = false; startX = e.clientX; startPos = this.position;
+      downSlide = e.target.closest ? e.target.closest('.slide') : null;
+      this.root.classList.add('dragging');
+      if (this.dotsWrap) this.dotsWrap.classList.add('dragging');
+      try { el.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    el.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 4) moved = true;
+      this.position = startPos - dx / pxPerStep;
+      // keep position inside the safe render window at all times, even mid-drag,
+      // so a long or fast continuous drag never outruns the rendered card buffer
+      if (this.loop) {
+        const { K, n } = this;
+        while (this.position < K) { this.position += n; startPos += n; }
+        while (this.position >= K + n) { this.position -= n; startPos -= n; }
+      }
+      this.render();
+    });
+    const end = () => {
+      if (!dragging) return;
+      dragging = false;
+      this.root.classList.remove('dragging');
+      if (this.dotsWrap) this.dotsWrap.classList.remove('dragging');
+      if (!moved && downSlide) {
+        // pointer capture during drag can suppress the native click event on the
+        // anchor, so handle taps ourselves instead of relying on 'click'
+        const realIdx = parseInt(downSlide.dataset.real, 10);
+        if (realIdx === this.active) {
+          const link = downSlide.querySelector('a.card');
+          if (link) link.click();
+        } else {
+          this.setActiveReal(realIdx);
+        }
+      } else {
+        this.settle();
+      }
+      downSlide = null;
+    };
+    el.addEventListener('pointerup', end);
+    el.addEventListener('pointercancel', end);
+    el.addEventListener('pointerleave', () => { if (dragging) end(); });
+  }
+}
