@@ -1,0 +1,43 @@
+/* ============================================================
+   COMING-SOON.CSS
+   Layout for the shared "under construction" page. Reuses the
+   colors/fonts/blobs/header from base.css — this file just
+   handles the centered content block.
+   ============================================================ */
+
+.cs-wrap {
+  position: relative; z-index: 3;
+  min-height: calc(100vh - 160px);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center;
+  max-width: 480px; margin: 0 auto; padding: 40px 32px;
+}
+
+.cs-tag {
+  font-family: var(--display); font-size: 12px; font-weight: 600; letter-spacing: 0.12em;
+  color: var(--text-dim); margin-bottom: 18px;
+}
+
+.cs-dot {
+  width: 10px; height: 10px; border-radius: 50%; background: var(--accent);
+  box-shadow: 0 0 16px var(--accent); margin-bottom: 22px;
+  animation: pulse 2.4s ease-in-out infinite;
+}
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+.cs-wrap .eyebrow { margin-bottom: 10px; }
+
+.cs-wrap h1 {
+  font-family: var(--display); font-weight: 600; font-size: clamp(28px, 5vw, 44px);
+  line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 14px;
+}
+
+.cs-wrap p {
+  font-size: 15px; line-height: 1.6; color: var(--text-muted); margin-bottom: 30px;
+}
+.cs-wrap p strong { color: var(--text); font-weight: 500; }
+
+.cs-back { font-size: 13px; }
+
+.cs-footer { padding: 24px 0; }
+.cs-footer .footer-bottom { border-top: none; padding-top: 0; justify-content: center; }
