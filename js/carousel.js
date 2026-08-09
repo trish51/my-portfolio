@@ -41,7 +41,18 @@ class Carousel {
 
     this.position = this.K;
     this.active = 0;
+    this._suppressClick = true; // updated per-gesture in bindDragSource's end()
     if (this.dotsWrap) this.buildDots();
+
+    // The browser fires its own native 'click' after every tap/pointerup —
+    // we don't prevent that upstream (doing so was what broke native scroll
+    // and long-press on mobile before), so instead we gate it here: only let
+    // it through when the tap was genuinely on the already-active card.
+    this.slides.forEach((slide) => {
+      slide.addEventListener('click', (e) => {
+        if (this._suppressClick) e.preventDefault();
+      });
+    });
 
     this.bindDragSource(this.root, this.spacing);
     if (this.dotsWrap) this.bindDragSource(this.dotsWrap, 55);
@@ -202,25 +213,28 @@ class Carousel {
 
       if (isCancel) {
         // The browser took the gesture over (native scroll, long-press menu, etc.)
-        // — never treat this as a tap or trigger navigation.
+        // — never treat this as a tap or let a click through.
+        this._suppressClick = true;
         if (captured) this.settle();
         downSlide = null;
         return;
       }
       if (!moved && downSlide && elapsed < 600) {
-        // A genuine quick tap with no movement — this is the only case that
-        // should select or navigate. A held-but-not-moved touch past 600ms is
-        // treated as a long-press attempt, not a tap, so it won't hijack the
-        // browser's own context menu.
+        // A genuine quick tap with no movement. A held-but-not-moved touch past
+        // 600ms is treated as a long-press attempt, not a tap, so it won't
+        // hijack the browser's own context menu (handled by the `else` below).
         const realIdx = parseInt(downSlide.dataset.real, 10);
         if (realIdx === this.active) {
-          const link = downSlide.querySelector('a.card');
-          if (link) link.click();
+          // tapping the already-centered card — let the native click through
+          this._suppressClick = false;
         } else {
+          // tapping a side card — bring it to center only, never navigate
+          this._suppressClick = true;
           this.setActiveReal(realIdx);
         }
-      } else if (captured) {
-        this.settle();
+      } else {
+        this._suppressClick = true;
+        if (captured) this.settle();
       }
       downSlide = null;
     };
