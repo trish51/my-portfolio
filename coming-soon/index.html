@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>craftedbyv — coming soon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/coming-soon.css">
+</head>
+<body>
+
+<svg id="grain" width="100%" height="100%">
+  <filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/></filter>
+  <rect width="100%" height="100%" filter="url(#noise)"/>
+</svg>
+
+<div class="blob-parallax" id="blob1-p"><div class="blob blob1"></div></div>
+<div class="blob-parallax" id="blob2-p"><div class="blob blob2"></div></div>
+<div class="blob-parallax" id="blob3-p"><div class="blob blob3"></div></div>
+
+<header>
+  <a class="logo" href="/">crafted<span class="shimmer">by</span>v</a>
+  <a class="pill" href="mailto:hello@craftedbyv.com">Enquire</a>
+</header>
+
+<main class="cs-wrap">
+  <div class="cs-tag" id="cs-tag">MOD-00</div>
+  <div class="cs-dot"></div>
+  <div class="eyebrow">Under Construction</div>
+  <h1 id="cs-title">This Section</h1>
+  <p>This part of <strong>craftedbyv.com</strong> is still being built. Check back soon — or head back to see what's already live.</p>
+  <a class="pill cs-back" href="/">← Back to home</a>
+</main>
+
+<footer class="site-footer wrap cs-footer">
+  <div class="footer-bottom">
+    <span>© 2026 craftedbyv. Built module by module.</span>
+  </div>
+</footer>
+
+<script src="../js/utils.js"></script>
+<script src="../js/background.js"></script>
+<script src="../js/coming-soon.js"></script>
+
+</body>
+</html>
