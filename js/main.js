@@ -39,3 +39,14 @@ setupHoverSpeed('.face-mesh-scene', '.face-line', 3.6 / 1.3);  // AR Dev — mes
 setupHoverSpeed('.face-mesh-scene', '.face-scanline', 2.8 / 1.1); // AR Dev — scan line
 setupHoverSpeed('.web-icon', '.bar', 2.8 / 1);                 // Web Dev
 setupHoverSpeed('.controller-scene', '.ctrl-line', 3.4 / 1.9); // Game Dev
+
+/* ---------- de-obfuscate email links at runtime ----------
+   The literal address is never written in the page's HTML source (kept in
+   two separate data attributes instead) — this defeats simple bots that
+   just regex-scan static page text for "@" / "mailto:" patterns. Not
+   bulletproof against bots that fully execute JS, but stops the bulk of
+   low-effort scraping for very little cost. */
+document.querySelectorAll('.js-email').forEach((el) => {
+  const user = el.dataset.user, domain = el.dataset.domain;
+  if (user && domain) el.href = `mailto:${user}@${domain}`;
+});

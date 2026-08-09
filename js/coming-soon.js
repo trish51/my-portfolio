@@ -15,3 +15,8 @@ const tag = params.get('tag') || '00';
 document.getElementById('cs-title').textContent = section;
 document.getElementById('cs-tag').textContent = 'MOD-' + tag;
 document.title = `craftedbyv — ${section} (coming soon)`;
+
+document.querySelectorAll('.js-email').forEach((el) => {
+  const user = el.dataset.user, domain = el.dataset.domain;
+  if (user && domain) el.href = `mailto:${user}@${domain}`;
+});
