@@ -47,6 +47,8 @@ setupHoverSpeed('.controller-scene', '.ctrl-line', 3.4 / 1.9); // Game Dev
    bulletproof against bots that fully execute JS, but stops the bulk of
    low-effort scraping for very little cost. */
 document.querySelectorAll('.js-email').forEach((el) => {
-  const user = el.dataset.user, domain = el.dataset.domain;
-  if (user && domain) el.href = `mailto:${user}@${domain}`;
+  const user = el.dataset.user, domain = el.dataset.domain, subject = el.dataset.subject;
+  if (user && domain) {
+    el.href = `mailto:${user}@${domain}` + (subject ? `?subject=${encodeURIComponent(subject)}` : '');
+  }
 });

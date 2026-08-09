@@ -17,6 +17,8 @@ document.getElementById('cs-tag').textContent = 'MOD-' + tag;
 document.title = `craftedbyv — ${section} (coming soon)`;
 
 document.querySelectorAll('.js-email').forEach((el) => {
-  const user = el.dataset.user, domain = el.dataset.domain;
-  if (user && domain) el.href = `mailto:${user}@${domain}`;
+  const user = el.dataset.user, domain = el.dataset.domain, subject = el.dataset.subject;
+  if (user && domain) {
+    el.href = `mailto:${user}@${domain}` + (subject ? `?subject=${encodeURIComponent(subject)}` : '');
+  }
 });
