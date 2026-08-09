@@ -147,18 +147,41 @@ class Carousel {
   }
 
   bindDragSource(el, pxPerStep) {
-    let dragging = false, startX = 0, startPos = 0, moved = false, downSlide = null;
+    let dragging = false, captured = false, startX = 0, startY = 0, startPos = 0, moved = false, downSlide = null, startTime = 0;
+    const DIRECTION_THRESHOLD = 6; // px of movement before we decide scroll vs drag intent
+
     el.addEventListener('pointerdown', (e) => {
-      dragging = true; moved = false; startX = e.clientX; startPos = this.position;
+      dragging = true; captured = false; moved = false;
+      startX = e.clientX; startY = e.clientY; startPos = this.position;
+      startTime = Date.now();
       downSlide = e.target.closest ? e.target.closest('.slide') : null;
-      this.root.classList.add('dragging');
-      if (this.dotsWrap) this.dotsWrap.classList.add('dragging');
-      try { el.setPointerCapture(e.pointerId); } catch (err) {}
+      // Deliberately do NOT capture the pointer yet — we don't know if this is a
+      // vertical scroll, a horizontal drag, or a tap/long-press until there's some
+      // movement. Capturing too early is what was blocking native scroll and the
+      // native long-press context menu on touch devices.
     });
+
     el.addEventListener('pointermove', (e) => {
       if (!dragging) return;
       const dx = e.clientX - startX;
-      if (Math.abs(dx) > 4) moved = true;
+      const dy = e.clientY - startY;
+
+      if (!captured) {
+        if (Math.abs(dx) < DIRECTION_THRESHOLD && Math.abs(dy) < DIRECTION_THRESHOLD) return;
+        if (Math.abs(dy) > Math.abs(dx)) {
+          // Vertical intent — this is a page scroll, not a carousel drag. Bail out
+          // entirely and let the browser handle it natively.
+          dragging = false;
+          return;
+        }
+        // Horizontal intent confirmed — now, and only now, take over the gesture.
+        captured = true;
+        this.root.classList.add('dragging');
+        if (this.dotsWrap) this.dotsWrap.classList.add('dragging');
+        try { el.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+
+      moved = true;
       this.position = startPos - dx / pxPerStep;
       // keep position inside the safe render window at all times, even mid-drag,
       // so a long or fast continuous drag never outruns the rendered card buffer
@@ -169,14 +192,26 @@ class Carousel {
       }
       this.render();
     });
-    const end = () => {
+
+    const end = (isCancel) => {
       if (!dragging) return;
       dragging = false;
       this.root.classList.remove('dragging');
       if (this.dotsWrap) this.dotsWrap.classList.remove('dragging');
-      if (!moved && downSlide) {
-        // pointer capture during drag can suppress the native click event on the
-        // anchor, so handle taps ourselves instead of relying on 'click'
+      const elapsed = Date.now() - startTime;
+
+      if (isCancel) {
+        // The browser took the gesture over (native scroll, long-press menu, etc.)
+        // — never treat this as a tap or trigger navigation.
+        if (captured) this.settle();
+        downSlide = null;
+        return;
+      }
+      if (!moved && downSlide && elapsed < 600) {
+        // A genuine quick tap with no movement — this is the only case that
+        // should select or navigate. A held-but-not-moved touch past 600ms is
+        // treated as a long-press attempt, not a tap, so it won't hijack the
+        // browser's own context menu.
         const realIdx = parseInt(downSlide.dataset.real, 10);
         if (realIdx === this.active) {
           const link = downSlide.querySelector('a.card');
@@ -184,13 +219,13 @@ class Carousel {
         } else {
           this.setActiveReal(realIdx);
         }
-      } else {
+      } else if (captured) {
         this.settle();
       }
       downSlide = null;
     };
-    el.addEventListener('pointerup', end);
-    el.addEventListener('pointercancel', end);
-    el.addEventListener('pointerleave', () => { if (dragging) end(); });
+    el.addEventListener('pointerup', () => end(false));
+    el.addEventListener('pointercancel', () => end(true));
+    el.addEventListener('pointerleave', () => { if (dragging && captured) end(false); });
   }
 }
