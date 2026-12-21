@@ -1,42 +1,22 @@
-# My Portfolio
+# craftedbyv
 
-> 🚧 **Work in Progress:** This portfolio is still under construction. Content, design and features are actively being added and may change.
+Source for [craftedbyv.com](https://craftedbyv.com): AR, games and 3D by Trishen.
 
-## About
-
-This is my personal portfolio, where I showcase my projects, skills and experience.
-
-## Features (planned and in progress)
-
-- [x] Basic layout and structure
-- [ ] About me section
-- [ ] Projects showcase
-- [ ] Skills and tech stack
-- [ ] Contact form
-- [ ] Responsive design and polish
-
-## Tech Stack
-
-- 3D Modeling (Blender, Maya, Substance Painter)
-- AR (Lens Studio, Effect House, JavaScript)
-- Game & Web Dev (Unity, gDevelop, Bubble.io, C#)
-
-## Getting Started
+Plain HTML, CSS and JavaScript with no build step. Open `index.html`, or serve the folder:
 
 ```bash
-# Clone the repository
-git clone https://github.com/your-username/your-portfolio.git
-
-# Move into the project folder
-cd your-portfolio
-
-# Install dependencies (if any)
-npm install
-
-# Run locally
-npm run dev
+python3 -m http.server
 ```
 
----
+## Layout
 
-_Last updated: October 2026_
+- `index.html`: the whole site, one page
+- `css/site.css`: all styles; colours are the variables at the top
+- `js/site.js`: loads and plays each preview video only while it's on screen
+- `media/`: preview clips (360×640 MP4), their poster frames, and the link-preview image (`og.jpg`)
+
+## Adding a project
+
+Copy one `<article class="card">` block in `index.html`, add `media/<name>.mp4` and `media/<name>.jpg`
+(9:16, about 10 seconds, no sound, under 400 KB), and set the badge to Snapchat or Web.
+For a private repo, use the "Request code" mail link instead of a Code link.

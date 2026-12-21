@@ -1,0 +1,130 @@
+/* craftedbyv: one stylesheet for the whole page.
+   The UI stays neutral so the project previews bring the colour.
+   Lavender is used in one place only: the shimmer on "by" in the logo. */
+:root {
+  --bg: #0c0c0e;
+  --panel: #161619;
+  --line: #26262b;
+  --ink: #f2f2f4;
+  --mut: #9a9aa3;
+  --lav-deep: #6b3fa0;
+  --lav: #d9a9ff;
+  --w: 1180px;
+  --font: "Archivo", system-ui, sans-serif;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 var(--font); overflow-x: clip; }
+a { color: inherit; }
+img, video { display: block; max-width: 100%; }
+:focus-visible { outline: 2px solid var(--lav); outline-offset: 3px; }
+.wrap { max-width: var(--w); margin: 0 auto; padding: 0 20px; }
+
+/* header */
+header { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+header .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
+.logo { font: 700 19px var(--font); font-stretch: 125%; text-decoration: none; letter-spacing: -0.01em; }
+nav { display: flex; gap: 22px; font-size: 15px; }
+nav a { text-decoration: none; color: var(--mut); }
+nav a:hover { color: var(--ink); }
+
+/* the logo shimmer, back from the first version */
+.shimmer {
+  background: linear-gradient(100deg, var(--lav-deep) 0%, var(--lav) 50%, var(--lav-deep) 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: shimmer 3.4s ease-in-out infinite alternate;
+}
+@keyframes shimmer { to { background-position: -120% 0; } }
+
+/* type */
+h1, h2, h3 { font-family: var(--font); font-stretch: 112%; line-height: 1.05; letter-spacing: -0.02em; margin: 0; }
+h1 { font-size: clamp(36px, 6.4vw, 72px); font-weight: 800; max-width: 11em; margin-inline: auto; text-wrap: balance; }
+h2 { font-size: clamp(30px, 4vw, 44px); font-weight: 800; margin-bottom: 12px; }
+.lede { color: var(--mut); max-width: 36em; margin: 0 auto 36px; }
+
+/* everything sits centred */
+.intro, section .wrap, footer .wrap { text-align: center; }
+.btns { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.btn { display: inline-flex; align-items: center; min-height: 46px; padding: 0 22px; border-radius: 999px; font-weight: 600; font-size: 15px; text-decoration: none; border: 1px solid var(--line); background: var(--panel); }
+.btn:hover { border-color: var(--mut); }
+.btn.main { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn.big { min-height: 56px; padding: 0 34px; font-size: 17px; }
+
+/* intro */
+.intro { padding-block: 72px 64px; }
+.intro p { color: var(--mut); font-size: 20px; margin: 20px auto 30px; max-width: 30em; }
+.phones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; max-width: 760px; margin: 56px auto 0; }
+.phones .phone:nth-child(odd) { transform: translateY(20px); }
+
+/* a phone-shaped preview */
+.phone { position: relative; display: block; border-radius: 22px; overflow: hidden; border: 3px solid #2a2a30; background: #000; aspect-ratio: 9 / 16; }
+.phone video { width: 100%; height: 100%; object-fit: cover; }
+
+/* projects */
+section { padding: 80px 0; border-top: 1px solid var(--line); }
+.cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 40px 24px; }
+.card { flex: 0 1 calc((100% - 72px) / 4); max-width: 270px; display: flex; flex-direction: column; align-items: center; }
+.card .phone { width: 100%; transition: transform .2s; }
+.card .phone:hover { transform: translateY(-4px); }
+.badge { position: absolute; top: 10px; left: 10px; display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px 5px 8px; border-radius: 999px; background: rgba(0,0,0,.62); backdrop-filter: blur(6px); color: #fff; font-size: 13px; font-weight: 600; }
+.badge svg { width: 16px; height: 16px; fill: currentColor; }
+.card h3 { font-size: 22px; margin: 16px 0 6px; }
+.card p { color: var(--mut); font-size: 15px; margin: 0 0 10px; max-width: 24em; }
+.links { display: flex; gap: 6px 16px; flex-wrap: wrap; justify-content: center; font-size: 15px; font-weight: 600; margin-top: auto; }
+.links a { text-decoration: none; }
+.links a:hover { text-decoration: underline; }
+.links .priv { color: var(--mut); font-weight: 500; }
+
+/* about */
+.about p { color: var(--mut); max-width: 34em; margin: 0 auto 16px; }
+.mesh { width: 90px; margin: 0 auto 24px; }
+.mesh svg { width: 100%; height: auto; }
+.face-line { stroke: var(--ink); fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 9; opacity: .8; }
+.face-scanline { stroke: var(--lav); stroke-width: 9; }
+.tools { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 28px; font-size: 14px; }
+.tools span { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; }
+
+/* contact */
+.note { color: var(--mut); font-size: 15px; margin-top: 16px; }
+
+/* footer */
+footer { border-top: 1px solid var(--line); padding: 32px 0 44px; font-size: 15px; color: var(--mut); }
+footer .wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+footer nav { flex-wrap: wrap; justify-content: center; gap: 10px 22px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .face-scanline { animation: scan 3.2s ease-in-out infinite; }
+  @keyframes scan { 50% { transform: translateY(820px); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shimmer { animation: none; background-position: -60% 0; }
+}
+
+@media (max-width: 960px) {
+  .card { flex-basis: calc((100% - 24px) / 2); }
+}
+@media (max-width: 600px) {
+  nav.top { display: none; }
+  .intro { padding-top: 48px; }
+  .phones { gap: 8px; margin-top: 40px; }
+  .phone { border-radius: 14px; border-width: 2px; }
+  .cards { gap: 32px 14px; }
+  .card { flex-basis: calc((100% - 14px) / 2); }
+  .card h3 { font-size: 18px; }
+  .card p { font-size: 14px; }
+  .badge { top: 6px; left: 6px; font-size: 11px; padding: 3px 8px 3px 6px; }
+  .badge svg { width: 13px; height: 13px; }
+  section { padding: 60px 0; }
+}
+
+/* even line lengths in centred text, so no short line sits above a long one */
+p, h2, h3 { text-wrap: balance; }
+
+/* collapsed lists: extra cards stay hidden until "Show all" is pressed */
+.cards .more { display: none; }
+.cards.open .more { display: flex; }
+.more-btn { display: flex; width: fit-content; margin: 40px auto 0; cursor: pointer; color: var(--ink); font-family: inherit; }
+.more-btn[hidden] { display: none; }
+#render-cards { margin-bottom: 0; }
+#renders .btns { margin-top: 32px; }
