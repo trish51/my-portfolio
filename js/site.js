@@ -26,10 +26,15 @@
     const list = document.getElementById(btn.getAttribute('aria-controls'));
     if (!list || !list.querySelector('.more')) { btn.hidden = true; continue; }
     btn.addEventListener('click', () => {
+      // Keep the button where it is on screen, so collapsing scrolls the page up with it.
+      const before = btn.getBoundingClientRect().top;
       const open = list.classList.toggle('open');
       btn.setAttribute('aria-expanded', String(open));
       btn.textContent = open ? btn.dataset.open : btn.dataset.closed;
-      if (!open) list.scrollIntoView({ block: 'start' });
+      if (!open) {
+        const shift = btn.getBoundingClientRect().top - before;
+        window.scrollTo({ top: window.scrollY + shift, behavior: 'instant' });
+      }
     });
   }
 }
