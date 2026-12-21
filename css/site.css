@@ -124,6 +124,7 @@ p, h2, h3 { text-wrap: balance; }
 /* collapsed lists: extra cards stay hidden until "Show all" is pressed */
 .cards .more { display: none; }
 .cards.open .more { display: flex; }
-.more-btn { margin: 40px auto 0; cursor: pointer; color: var(--ink); font-family: inherit; }
+.more-btn { display: flex; width: fit-content; margin: 40px auto 0; cursor: pointer; color: var(--ink); font-family: inherit; }
 .more-btn[hidden] { display: none; }
-#render-cards { margin-bottom: 36px; }
+#render-cards { margin-bottom: 0; }
+#renders .btns { margin-top: 32px; }
