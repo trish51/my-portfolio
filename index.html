@@ -48,7 +48,7 @@
     <div class="wrap">
       <h2>Projects</h2>
       <p class="lede">Games and sites I've built outside of work. Tap a preview to try it.</p>
-      <div class="cards">
+      <div class="cards" id="proj-cards">
       <article class="card">
         <a class="phone" href="https://rankrush.craftedbyv.com" aria-label="Play Rank Rush">
           <video data-src="media/rank-rush.mp4" poster="media/rank-rush.jpg" muted loop playsinline preload="none"></video>
@@ -85,7 +85,7 @@
         <p>An endless jet-car runner. Hold to fly, barrel-roll for a multiplier, and unlock cars in the garage.</p>
         <div class="links"><a href="https://www.snapchat.com/lens/baa1432af68840e8a6a647bcdd6921f0">Play</a><a href="https://github.com/trish51/jet-lane-weblens">Code</a></div>
       </article>
-      <article class="card">
+      <article class="card more">
         <a class="phone" href="https://www.snapchat.com/lens/c6b9f1a2936f4a82a910b59169e178b8" aria-label="Play Pocket Racer">
           <video data-src="media/mini-racer.mp4" poster="media/mini-racer.jpg" muted loop playsinline preload="none"></video>
           <span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3.3 0 5.5 2.4 5.5 5.6v2.2l1.6-.5c.6-.2 1 .5.5.9l-1.9 1.3c.6 2 2 3.4 3.8 4 .5.2.4.8-.1.9l-2 .4-.4 1.4-2.2-.2c-1 .1-1.9 1.8-4.8 1.8s-3.8-1.7-4.8-1.8l-2.2.2-.4-1.4-2-.4c-.5-.1-.6-.7-.1-.9 1.8-.6 3.2-2 3.8-4L4.4 12.2c-.5-.4-.1-1.1.5-.9l1.6.5V8.6C6.5 5.4 8.7 3 12 3z"/></svg>Snapchat</span>
@@ -94,7 +94,7 @@
         <p>Synthwave time trials over three tracks, racing the ghost of your best lap.</p>
         <div class="links"><a href="https://www.snapchat.com/lens/c6b9f1a2936f4a82a910b59169e178b8">Play</a><a href="https://github.com/trish51/mini-racer-weblens">Code</a></div>
       </article>
-      <article class="card">
+      <article class="card more">
         <a class="phone" href="https://www.snapchat.com/lens/3bea59d9e92d49f3b124e475926bf7d9" aria-label="Play Puck Rush">
           <video data-src="media/puck-rush.mp4" poster="media/puck-rush.jpg" muted loop playsinline preload="none"></video>
           <span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3.3 0 5.5 2.4 5.5 5.6v2.2l1.6-.5c.6-.2 1 .5.5.9l-1.9 1.3c.6 2 2 3.4 3.8 4 .5.2.4.8-.1.9l-2 .4-.4 1.4-2.2-.2c-1 .1-1.9 1.8-4.8 1.8s-3.8-1.7-4.8-1.8l-2.2.2-.4-1.4-2-.4c-.5-.1-.6-.7-.1-.9 1.8-.6 3.2-2 3.8-4L4.4 12.2c-.5-.4-.1-1.1.5-.9l1.6.5V8.6C6.5 5.4 8.7 3 12 3z"/></svg>Snapchat</span>
@@ -103,7 +103,7 @@
         <p>Neon air hockey against nine bots, each faster than the last.</p>
         <div class="links"><a href="https://www.snapchat.com/lens/3bea59d9e92d49f3b124e475926bf7d9">Play</a><a href="https://github.com/trish51/puck-rush-weblens">Code</a></div>
       </article>
-      <article class="card">
+      <article class="card more">
         <a class="phone" href="https://www.snapchat.com/lens/5157a641318c4753aaa05a826552db09" aria-label="Play Letter Hop">
           <video data-src="media/letter-hop.mp4" poster="media/letter-hop.jpg" muted loop playsinline preload="none"></video>
           <span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3.3 0 5.5 2.4 5.5 5.6v2.2l1.6-.5c.6-.2 1 .5.5.9l-1.9 1.3c.6 2 2 3.4 3.8 4 .5.2.4.8-.1.9l-2 .4-.4 1.4-2.2-.2c-1 .1-1.9 1.8-4.8 1.8s-3.8-1.7-4.8-1.8l-2.2.2-.4-1.4-2-.4c-.5-.1-.6-.7-.1-.9 1.8-.6 3.2-2 3.8-4L4.4 12.2c-.5-.4-.1-1.1.5-.9l1.6.5V8.6C6.5 5.4 8.7 3 12 3z"/></svg>Snapchat</span>
@@ -112,7 +112,7 @@
         <p>A daily word ladder on a lily pond. Change one letter at a time and beat par.</p>
         <div class="links"><a href="https://www.snapchat.com/lens/5157a641318c4753aaa05a826552db09">Play</a><a href="https://github.com/trish51/letter-hop-weblens">Code</a></div>
       </article>
-      <article class="card">
+      <article class="card more">
         <a class="phone" href="https://reellog.craftedbyv.com" aria-label="Open Reel Log">
           <video data-src="media/reellog.mp4" poster="media/reellog.jpg" muted loop playsinline preload="none"></video>
           <span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.6 2.6 2.6 15.4 0 18M12 3c-2.6 2.6-2.6 15.4 0 18" fill="none" stroke="currentColor" stroke-width="2"/></svg>Web</span>
@@ -121,7 +121,7 @@
         <p>A log for shows and movies, with ratings, notes and what-to-watch-next picks.</p>
         <div class="links"><a href="https://reellog.craftedbyv.com">Open</a><a href="https://github.com/trish51/reel-log">Code</a></div>
       </article>
-      <article class="card">
+      <article class="card more">
         <a class="phone" href="https://gametracker-zeta.vercel.app/" aria-label="Open GameShelf">
           <video data-src="media/gameshelf.mp4" poster="media/gameshelf.jpg" muted loop playsinline preload="none"></video>
           <span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.6 2.6 2.6 15.4 0 18M12 3c-2.6 2.6-2.6 15.4 0 18" fill="none" stroke="currentColor" stroke-width="2"/></svg>Web</span>
@@ -130,7 +130,7 @@
         <p>A tracker for your game library and backlog, with search across 500,000 titles.</p>
         <div class="links"><a href="https://gametracker-zeta.vercel.app/">Open</a><a href="https://github.com/trish51/game-tracker">Code</a></div>
       </article>
-      <article class="card">
+      <article class="card more">
         <a class="phone" href="https://linkedin-translator-gules.vercel.app/" aria-label="Open LinkedIn Translator">
           <video data-src="media/linkedin-translator.mp4" poster="media/linkedin-translator.jpg" muted loop playsinline preload="none"></video>
           <span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.6 2.6 2.6 15.4 0 18M12 3c-2.6 2.6-2.6 15.4 0 18" fill="none" stroke="currentColor" stroke-width="2"/></svg>Web</span>
@@ -140,6 +140,7 @@
         <div class="links"><a href="https://linkedin-translator-gules.vercel.app/">Open</a><a href="https://github.com/trish51/linkedin-translator">Code</a></div>
       </article>
       </div>
+      <button class="btn more-btn" type="button" aria-controls="proj-cards" aria-expanded="false" data-open="Show fewer" data-closed="Show all 10 projects">Show all 10 projects</button>
     </div>
   </section>
 
@@ -147,7 +148,8 @@
     <div class="wrap">
       <h2>Car renders</h2>
       <p class="lede">I model and render cars in Blender, then cut them into short edits for CapCut and Instagram.</p>
-      <!-- TODO: add render clips here as phone cards once they're exported -->
+      <div class="cards" id="render-cards"><div class="card render"><div class="phone"><video data-src="media/render-1.mp4" poster="media/render-1.jpg" muted loop playsinline preload="none" aria-label="Car render"></video></div></div></div>
+      <button class="btn more-btn" type="button" aria-controls="render-cards" aria-expanded="false" data-open="Show fewer" data-closed="Show all 1 renders">Show all 1 renders</button>
       <div class="btns">
         <a class="btn" href="https://www.instagram.com/v_renders_3d/">Instagram</a>
         <a class="btn" href="https://www.capcut.com/profile/difbrNvTKtt5HIOYTiGzJeugzTot_e4HXXe0Zx-Iwh8">CapCut</a>

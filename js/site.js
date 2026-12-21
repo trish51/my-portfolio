@@ -18,3 +18,18 @@
     vids.forEach(v => io.observe(v));
   }
 }
+
+// "Show all" buttons open and close a collapsed list of cards.
+// A button hides itself when its list has nothing extra to show.
+{
+  for (const btn of document.querySelectorAll('.more-btn')) {
+    const list = document.getElementById(btn.getAttribute('aria-controls'));
+    if (!list || !list.querySelector('.more')) { btn.hidden = true; continue; }
+    btn.addEventListener('click', () => {
+      const open = list.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = open ? btn.dataset.open : btn.dataset.closed;
+      if (!open) list.scrollIntoView({ block: 'start' });
+    });
+  }
+}
