@@ -117,3 +117,6 @@ footer nav { flex-wrap: wrap; justify-content: center; gap: 10px 22px; }
   .badge svg { width: 13px; height: 13px; }
   section { padding: 60px 0; }
 }
+
+/* even line lengths in centred text, so no short line sits above a long one */
+p, h2, h3 { text-wrap: balance; }
