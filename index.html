@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>craftedbyv · AR, games and 3D by Trishen</title>
-<meta name="description" content="I'm Trishen, a technical artist. I make Snapchat Lenses, TikTok Effects, browser games and 3D car renders.">
+<title>Crafted by V</title>
+<meta name="description" content="I'm Trishen, a technical artist. I make Snapchat Lenses, TikTok Effects, browser games and 3D renders.">
 <meta property="og:title" content="craftedbyv">
 <meta property="og:description" content="AR, games and 3D by Trishen.">
 <meta property="og:image" content="https://craftedbyv.com/media/og.jpg">
@@ -41,8 +41,9 @@
       <a class="btn main" href="#work">See the work</a>
       <a class="btn" href="mailto:hello@craftedbyv.com">Get in touch</a>
     </div>
-    <div class="phones"><div class="phone"><video data-src="media/puck-rush.mp4" poster="media/puck-rush.jpg" muted loop playsinline preload="none" aria-label="Puck Rush preview"></video></div><div class="phone"><video data-src="media/lure.mp4" poster="media/lure.jpg" muted loop playsinline preload="none" aria-label="Lure preview"></video></div><div class="phone"><video data-src="media/rank-rush.mp4" poster="media/rank-rush.jpg" muted loop playsinline preload="none" aria-label="Rank Rush preview"></video></div><div class="phone"><video data-src="media/secretsanta.mp4" poster="media/secretsanta.jpg" muted loop playsinline preload="none" aria-label="Secret Santa preview"></video></div></div>
   </div>
+  <!-- js/site.js fills this from the project cards below -->
+  <div class="reel" id="reel" role="group" aria-label="Project previews"></div>
 
   <section id="work">
     <div class="wrap">
@@ -50,94 +51,94 @@
       <p class="lede">Games and sites I've built outside of work. Tap a preview to try it.</p>
       <div class="cards" id="proj-cards">
       <article class="card">
-        <a class="phone" href="https://rankrush.craftedbyv.com" aria-label="Play Rank Rush">
+        <a class="phone" href="https://rankrush.craftedbyv.com" target="_blank" rel="noopener" aria-label="Play Rank Rush">
           <video data-src="media/rank-rush.mp4" poster="media/rank-rush.jpg" muted loop playsinline preload="none"></video>
           <span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.6 2.6 2.6 15.4 0 18M12 3c-2.6 2.6-2.6 15.4 0 18" fill="none" stroke="currentColor" stroke-width="2"/></svg>Web</span>
         </a>
         <h3>Rank Rush</h3>
         <p>A daily parking game set at South African taxi ranks. Reverse a minibus into its bay before the clock runs out.</p>
-        <div class="links"><a href="https://rankrush.craftedbyv.com">Play</a><a class="priv" href="mailto:hello@craftedbyv.com?subject=Code%20access:%20Rank%20Rush" title="This repo is private. Email me for view access.">Request code</a></div>
+        <div class="links"><a href="https://rankrush.craftedbyv.com" target="_blank" rel="noopener">Play</a><a class="priv" href="mailto:hello@craftedbyv.com?subject=Code%20access:%20Rank%20Rush" title="This repo is private. Email me for view access.">Request code</a></div>
       </article>
       <article class="card">
-        <a class="phone" href="https://lure.craftedbyv.com" aria-label="Play Lure">
+        <a class="phone" href="https://lure.craftedbyv.com" target="_blank" rel="noopener" aria-label="Play Lure">
           <video data-src="media/lure.mp4" poster="media/lure.jpg" muted loop playsinline preload="none"></video>
           <span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.6 2.6 2.6 15.4 0 18M12 3c-2.6 2.6-2.6 15.4 0 18" fill="none" stroke="currentColor" stroke-width="2"/></svg>Web</span>
         </a>
         <h3>Lure</h3>
         <p>A daily word game in a night ocean. Name something rare and watch it sink deeper.</p>
-        <div class="links"><a href="https://lure.craftedbyv.com">Play</a><a href="https://github.com/trish51/lure-game">Code</a></div>
+        <div class="links"><a href="https://lure.craftedbyv.com" target="_blank" rel="noopener">Play</a><a href="https://github.com/trish51/lure-game" target="_blank" rel="noopener">Code</a></div>
       </article>
       <article class="card">
-        <a class="phone" href="https://secretsanta.craftedbyv.com" aria-label="Open Secret Santa">
+        <a class="phone" href="https://secretsanta.craftedbyv.com" target="_blank" rel="noopener" aria-label="Open Secret Santa">
           <video data-src="media/secretsanta.mp4" poster="media/secretsanta.jpg" muted loop playsinline preload="none"></video>
           <span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.6 2.6 2.6 15.4 0 18M12 3c-2.6 2.6-2.6 15.4 0 18" fill="none" stroke="currentColor" stroke-width="2"/></svg>Web</span>
         </a>
         <h3>Secret Santa</h3>
         <p>Draw names with your crew from one WhatsApp link. Spin a slot reel, keep wishlists, and reveal on the day.</p>
-        <div class="links"><a href="https://secretsanta.craftedbyv.com">Open</a><a class="priv" href="mailto:hello@craftedbyv.com?subject=Code%20access:%20Secret%20Santa" title="This repo is private. Email me for view access.">Request code</a></div>
+        <div class="links"><a href="https://secretsanta.craftedbyv.com" target="_blank" rel="noopener">Open</a><a class="priv" href="mailto:hello@craftedbyv.com?subject=Code%20access:%20Secret%20Santa" title="This repo is private. Email me for view access.">Request code</a></div>
       </article>
       <article class="card">
-        <a class="phone" href="https://www.snapchat.com/lens/3bea59d9e92d49f3b124e475926bf7d9" aria-label="Play Puck Rush">
+        <a class="phone" href="https://www.snapchat.com/lens/3bea59d9e92d49f3b124e475926bf7d9" target="_blank" rel="noopener" aria-label="Play Puck Rush">
           <video data-src="media/puck-rush.mp4" poster="media/puck-rush.jpg" muted loop playsinline preload="none"></video>
           <span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3.3 0 5.5 2.4 5.5 5.6v2.2l1.6-.5c.6-.2 1 .5.5.9l-1.9 1.3c.6 2 2 3.4 3.8 4 .5.2.4.8-.1.9l-2 .4-.4 1.4-2.2-.2c-1 .1-1.9 1.8-4.8 1.8s-3.8-1.7-4.8-1.8l-2.2.2-.4-1.4-2-.4c-.5-.1-.6-.7-.1-.9 1.8-.6 3.2-2 3.8-4L4.4 12.2c-.5-.4-.1-1.1.5-.9l1.6.5V8.6C6.5 5.4 8.7 3 12 3z"/></svg>Snapchat</span>
         </a>
         <h3>Puck Rush</h3>
         <p>Neon air hockey against nine bots, each faster than the last.</p>
-        <div class="links"><a href="https://www.snapchat.com/lens/3bea59d9e92d49f3b124e475926bf7d9">Play</a><a href="https://github.com/trish51/puck-rush-weblens">Code</a></div>
+        <div class="links"><a href="https://www.snapchat.com/lens/3bea59d9e92d49f3b124e475926bf7d9" target="_blank" rel="noopener">Play</a><a href="https://github.com/trish51/puck-rush-weblens" target="_blank" rel="noopener">Code</a></div>
       </article>
       <article class="card more">
-        <a class="phone" href="https://www.snapchat.com/lens/c6b9f1a2936f4a82a910b59169e178b8" aria-label="Play Pocket Racer">
+        <a class="phone" href="https://www.snapchat.com/lens/c6b9f1a2936f4a82a910b59169e178b8" target="_blank" rel="noopener" aria-label="Play Pocket Racer">
           <video data-src="media/mini-racer.mp4" poster="media/mini-racer.jpg" muted loop playsinline preload="none"></video>
           <span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3.3 0 5.5 2.4 5.5 5.6v2.2l1.6-.5c.6-.2 1 .5.5.9l-1.9 1.3c.6 2 2 3.4 3.8 4 .5.2.4.8-.1.9l-2 .4-.4 1.4-2.2-.2c-1 .1-1.9 1.8-4.8 1.8s-3.8-1.7-4.8-1.8l-2.2.2-.4-1.4-2-.4c-.5-.1-.6-.7-.1-.9 1.8-.6 3.2-2 3.8-4L4.4 12.2c-.5-.4-.1-1.1.5-.9l1.6.5V8.6C6.5 5.4 8.7 3 12 3z"/></svg>Snapchat</span>
         </a>
         <h3>Pocket Racer</h3>
         <p>Synthwave time trials over three tracks, racing the ghost of your best lap.</p>
-        <div class="links"><a href="https://www.snapchat.com/lens/c6b9f1a2936f4a82a910b59169e178b8">Play</a><a href="https://github.com/trish51/mini-racer-weblens">Code</a></div>
+        <div class="links"><a href="https://www.snapchat.com/lens/c6b9f1a2936f4a82a910b59169e178b8" target="_blank" rel="noopener">Play</a><a href="https://github.com/trish51/mini-racer-weblens" target="_blank" rel="noopener">Code</a></div>
       </article>
       <article class="card more">
-        <a class="phone" href="https://www.snapchat.com/lens/baa1432af68840e8a6a647bcdd6921f0" aria-label="Play Jet Lane">
+        <a class="phone" href="https://www.snapchat.com/lens/baa1432af68840e8a6a647bcdd6921f0" target="_blank" rel="noopener" aria-label="Play Jet Lane">
           <video data-src="media/jet-lane.mp4" poster="media/jet-lane.jpg" muted loop playsinline preload="none"></video>
           <span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3.3 0 5.5 2.4 5.5 5.6v2.2l1.6-.5c.6-.2 1 .5.5.9l-1.9 1.3c.6 2 2 3.4 3.8 4 .5.2.4.8-.1.9l-2 .4-.4 1.4-2.2-.2c-1 .1-1.9 1.8-4.8 1.8s-3.8-1.7-4.8-1.8l-2.2.2-.4-1.4-2-.4c-.5-.1-.6-.7-.1-.9 1.8-.6 3.2-2 3.8-4L4.4 12.2c-.5-.4-.1-1.1.5-.9l1.6.5V8.6C6.5 5.4 8.7 3 12 3z"/></svg>Snapchat</span>
         </a>
         <h3>Jet Lane</h3>
         <p>An endless jet-car runner. Hold to fly, barrel-roll for a multiplier, and unlock cars in the garage.</p>
-        <div class="links"><a href="https://www.snapchat.com/lens/baa1432af68840e8a6a647bcdd6921f0">Play</a><a href="https://github.com/trish51/jet-lane-weblens">Code</a></div>
+        <div class="links"><a href="https://www.snapchat.com/lens/baa1432af68840e8a6a647bcdd6921f0" target="_blank" rel="noopener">Play</a><a href="https://github.com/trish51/jet-lane-weblens" target="_blank" rel="noopener">Code</a></div>
       </article>
       <article class="card more">
-        <a class="phone" href="https://www.snapchat.com/lens/5157a641318c4753aaa05a826552db09" aria-label="Play Letter Hop">
+        <a class="phone" href="https://www.snapchat.com/lens/5157a641318c4753aaa05a826552db09" target="_blank" rel="noopener" aria-label="Play Letter Hop">
           <video data-src="media/letter-hop.mp4" poster="media/letter-hop.jpg" muted loop playsinline preload="none"></video>
           <span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3.3 0 5.5 2.4 5.5 5.6v2.2l1.6-.5c.6-.2 1 .5.5.9l-1.9 1.3c.6 2 2 3.4 3.8 4 .5.2.4.8-.1.9l-2 .4-.4 1.4-2.2-.2c-1 .1-1.9 1.8-4.8 1.8s-3.8-1.7-4.8-1.8l-2.2.2-.4-1.4-2-.4c-.5-.1-.6-.7-.1-.9 1.8-.6 3.2-2 3.8-4L4.4 12.2c-.5-.4-.1-1.1.5-.9l1.6.5V8.6C6.5 5.4 8.7 3 12 3z"/></svg>Snapchat</span>
         </a>
         <h3>Letter Hop</h3>
         <p>A daily word ladder on a lily pond. Change one letter at a time and beat par.</p>
-        <div class="links"><a href="https://www.snapchat.com/lens/5157a641318c4753aaa05a826552db09">Play</a><a href="https://github.com/trish51/letter-hop-weblens">Code</a></div>
+        <div class="links"><a href="https://www.snapchat.com/lens/5157a641318c4753aaa05a826552db09" target="_blank" rel="noopener">Play</a><a href="https://github.com/trish51/letter-hop-weblens" target="_blank" rel="noopener">Code</a></div>
       </article>
       <article class="card more">
-        <a class="phone" href="https://reellog.craftedbyv.com" aria-label="Open Reel Log">
+        <a class="phone" href="https://reellog.craftedbyv.com" target="_blank" rel="noopener" aria-label="Open Reel Log">
           <video data-src="media/reellog.mp4" poster="media/reellog.jpg" muted loop playsinline preload="none"></video>
           <span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.6 2.6 2.6 15.4 0 18M12 3c-2.6 2.6-2.6 15.4 0 18" fill="none" stroke="currentColor" stroke-width="2"/></svg>Web</span>
         </a>
         <h3>Reel Log</h3>
         <p>A log for shows and movies, with ratings, notes and what-to-watch-next picks.</p>
-        <div class="links"><a href="https://reellog.craftedbyv.com">Open</a><a href="https://github.com/trish51/reel-log">Code</a></div>
+        <div class="links"><a href="https://reellog.craftedbyv.com" target="_blank" rel="noopener">Open</a><a href="https://github.com/trish51/reel-log" target="_blank" rel="noopener">Code</a></div>
       </article>
       <article class="card more">
-        <a class="phone" href="https://gametracker-zeta.vercel.app/" aria-label="Open GameShelf">
+        <a class="phone" href="https://gametracker-zeta.vercel.app/" target="_blank" rel="noopener" aria-label="Open GameShelf">
           <video data-src="media/gameshelf.mp4" poster="media/gameshelf.jpg" muted loop playsinline preload="none"></video>
           <span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.6 2.6 2.6 15.4 0 18M12 3c-2.6 2.6-2.6 15.4 0 18" fill="none" stroke="currentColor" stroke-width="2"/></svg>Web</span>
         </a>
         <h3>GameShelf</h3>
         <p>A tracker for your game library and backlog, with search across 500,000 titles.</p>
-        <div class="links"><a href="https://gametracker-zeta.vercel.app/">Open</a><a href="https://github.com/trish51/game-tracker">Code</a></div>
+        <div class="links"><a href="https://gametracker-zeta.vercel.app/" target="_blank" rel="noopener">Open</a><a href="https://github.com/trish51/game-tracker" target="_blank" rel="noopener">Code</a></div>
       </article>
       <article class="card more">
-        <a class="phone" href="https://linkedin-translator-gules.vercel.app/" aria-label="Open LinkedIn Translator">
+        <a class="phone" href="https://linkedin-translator-gules.vercel.app/" target="_blank" rel="noopener" aria-label="Open LinkedIn Translator">
           <video data-src="media/linkedin-translator.mp4" poster="media/linkedin-translator.jpg" muted loop playsinline preload="none"></video>
           <span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.6 2.6 2.6 15.4 0 18M12 3c-2.6 2.6-2.6 15.4 0 18" fill="none" stroke="currentColor" stroke-width="2"/></svg>Web</span>
         </a>
         <h3>LinkedIn Translator</h3>
         <p>Turns LinkedIn speak into plain English, and back again.</p>
-        <div class="links"><a href="https://linkedin-translator-gules.vercel.app/">Open</a><a href="https://github.com/trish51/linkedin-translator">Code</a></div>
+        <div class="links"><a href="https://linkedin-translator-gules.vercel.app/" target="_blank" rel="noopener">Open</a><a href="https://github.com/trish51/linkedin-translator" target="_blank" rel="noopener">Code</a></div>
       </article>
       </div>
       <button class="btn more-btn" type="button" aria-controls="proj-cards" aria-expanded="false" data-open="Show fewer" data-closed="Show all projects">Show all projects</button>
@@ -146,13 +147,13 @@
 
   <section id="renders">
     <div class="wrap">
-      <h2>Car renders</h2>
-      <p class="lede">I model and render cars in Blender, then cut them into short edits in CapCut for TikTok.</p>
-      <div class="cards" id="render-cards"><div class="card render"><div class="phone"><video data-src="media/render-1.mp4" poster="media/render-1.jpg" muted loop playsinline preload="none" aria-label="Car render"></video></div></div><div class="card render"><div class="phone"><video data-src="media/render-3.mp4" poster="media/render-3.jpg" muted loop playsinline preload="none" aria-label="Car render"></video></div></div><div class="card render more"><div class="phone"><video data-src="media/render-4.mp4" poster="media/render-4.jpg" muted loop playsinline preload="none" aria-label="Car render"></video></div></div><div class="card render more"><div class="phone"><video data-src="media/render-2.mp4" poster="media/render-2.jpg" muted loop playsinline preload="none" aria-label="Car render"></video></div></div><div class="card render more"><div class="phone"><video data-src="media/render-5.mp4" poster="media/render-5.jpg" muted loop playsinline preload="none" aria-label="Car render"></video></div></div><div class="card render more"><div class="phone"><video data-src="media/render-6.mp4" poster="media/render-6.jpg" muted loop playsinline preload="none" aria-label="Car render"></video></div></div></div>
+      <h2>3D renders</h2>
+      <p class="lede">I model and render in Blender. It's mostly cars, cut into short edits for TikTok.</p>
+      <div class="cards" id="render-cards"><div class="card render"><div class="phone"><video data-src="media/render-1.mp4" poster="media/render-1.jpg" muted loop playsinline preload="none" aria-label="Car render"></video></div></div><div class="card render"><div class="phone"><video data-src="media/render-3.mp4" poster="media/render-3.jpg" muted loop playsinline preload="none" aria-label="Car render"></video></div></div><div class="card render more-small"><div class="phone"><video data-src="media/render-4.mp4" poster="media/render-4.jpg" muted loop playsinline preload="none" aria-label="Car render"></video></div></div><div class="card render more-small"><div class="phone"><video data-src="media/render-2.mp4" poster="media/render-2.jpg" muted loop playsinline preload="none" aria-label="Car render"></video></div></div><div class="card render more"><div class="phone"><video data-src="media/render-5.mp4" poster="media/render-5.jpg" muted loop playsinline preload="none" aria-label="Car render"></video></div></div><div class="card render more"><div class="phone"><video data-src="media/render-6.mp4" poster="media/render-6.jpg" muted loop playsinline preload="none" aria-label="Car render"></video></div></div></div>
       <button class="btn more-btn" type="button" aria-controls="render-cards" aria-expanded="false" data-open="Show fewer" data-closed="Show all renders">Show all renders</button>
       <div class="btns">
-        <a class="btn" href="https://www.tiktok.com/@trishen_">TikTok</a>
-        <a class="btn" href="https://www.capcut.com/profile/difbrNvTKtt5HIOYTiGzJeugzTot_e4HXXe0Zx-Iwh8">CapCut</a>
+        <a class="btn" href="https://www.tiktok.com/@trishen_" target="_blank" rel="noopener">TikTok</a>
+        <a class="btn" href="https://www.capcut.com/profile/difbrNvTKtt5HIOYTiGzJeugzTot_e4HXXe0Zx-Iwh8" target="_blank" rel="noopener">CapCut</a>
       </div>
     </div>
   </section>
@@ -192,11 +193,11 @@
 <footer>
   <div class="wrap">
     <nav>
-      <a href="https://github.com/trish51">GitHub</a>
-      <a href="https://www.linkedin.com/in/trishen-ramjass/">LinkedIn</a>
-      <a href="https://www.instagram.com/trish_renders/">Instagram</a>
-      <a href="https://www.tiktok.com/@trishen_">TikTok</a>
-      <a href="https://www.capcut.com/profile/difbrNvTKtt5HIOYTiGzJeugzTot_e4HXXe0Zx-Iwh8">CapCut</a>
+      <a href="https://github.com/trish51" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/trishen-ramjass/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.instagram.com/trish_renders/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.tiktok.com/@trishen_" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://www.capcut.com/profile/difbrNvTKtt5HIOYTiGzJeugzTot_e4HXXe0Zx-Iwh8" target="_blank" rel="noopener">CapCut</a>
     </nav>
     <span>© 2026 craftedbyv</span>
   </div>
