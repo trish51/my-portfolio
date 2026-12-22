@@ -14,7 +14,7 @@
   --font: "Archivo", system-ui, sans-serif;
 }
 * { box-sizing: border-box; min-width: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 59px; }
+html { -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; scroll-padding-top: 59px; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 var(--font); overflow-x: clip; }
 a { color: inherit; }
 img, video { display: block; max-width: 100%; }
@@ -27,7 +27,6 @@ header .wrap { display: flex; align-items: center; justify-content: space-betwee
 .logo { font: 700 19px var(--font); font-stretch: 125%; text-decoration: none; letter-spacing: -0.01em; }
 nav { display: flex; gap: 22px; font-size: 15px; }
 nav a { text-decoration: none; color: var(--mut); }
-nav a:hover { color: var(--ink); }
 
 /* the logo shimmer, back from the first version */
 .shimmer {
@@ -48,7 +47,6 @@ h2 { font-size: clamp(30px, 4vw, 44px); font-weight: 800; margin-bottom: 12px; }
 .intro, section .wrap, footer .wrap { text-align: center; }
 .btns { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
 .btn { display: inline-flex; align-items: center; min-height: 46px; padding: 0 22px; border-radius: 999px; font-weight: 600; font-size: 15px; text-decoration: none; border: 1px solid var(--line); background: var(--panel); }
-.btn:hover { border-color: var(--mut); }
 .btn.main { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .btn.big { min-height: 56px; padding: 0 34px; font-size: 17px; }
 
@@ -66,7 +64,6 @@ h2 { font-size: clamp(30px, 4vw, 44px); font-weight: 800; margin-bottom: 12px; }
 /* the first one sits in the normal flow to give the row its height */
 .reel-item:first-child { position: relative; top: 0; margin-top: 20px; }
 .reel-item .phone { transition: border-color .2s; }
-.reel-item:hover .phone { border-color: var(--mut); }
 .reel-item:focus-visible { outline: none; }
 .reel-item:focus-visible .phone { border-color: var(--lav); }
 .reel::before, .reel::after { content: ""; position: absolute; z-index: 1; inset: 0 auto 0 0; width: var(--edge); background: linear-gradient(90deg, var(--bg), transparent); pointer-events: none; }
@@ -82,14 +79,12 @@ section, footer { background: var(--rule) top / 100% 1px no-repeat; }
 .cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 40px 24px; }
 .card { flex: 0 1 calc((100% - 72px) / 4); max-width: 270px; display: flex; flex-direction: column; align-items: center; }
 .card .phone { width: 100%; transition: transform .2s; }
-.card .phone:hover { transform: translateY(-4px); }
 .badge { position: absolute; top: 10px; left: 10px; display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px 5px 8px; border-radius: 999px; background: rgba(0,0,0,.62); backdrop-filter: blur(6px); color: #fff; font-size: 13px; font-weight: 600; }
 .badge svg { width: 16px; height: 16px; fill: currentColor; }
 .card h3 { font-size: 22px; margin: 16px 0 6px; }
 .card p { color: var(--mut); font-size: 15px; margin: 0 0 10px; max-width: 24em; }
 .links { display: flex; gap: 6px 16px; flex-wrap: wrap; justify-content: center; font-size: 15px; font-weight: 600; margin-top: auto; }
 .links a { text-decoration: none; }
-.links a:hover { text-decoration: underline; }
 .links .priv { color: var(--mut); font-weight: 500; }
 
 /* about */
@@ -147,3 +142,17 @@ p, h2, h3 { text-wrap: balance; }
 .more-btn[hidden] { display: none; }
 #render-cards { margin-bottom: 0; }
 #renders .btns { margin-top: 32px; }
+
+/* hover styles only where there's a real pointer: on touch screens they stick after a tap */
+@media (hover: hover) {
+  nav a:hover { color: var(--ink); }
+  .btn:not(.main):hover { border-color: var(--mut); }
+  .reel-item:hover .phone { border-color: var(--mut); }
+  .card .phone:hover { transform: translateY(-4px); }
+  .links a:hover { text-decoration: underline; }
+}
+
+/* a tap or click dims for a moment instead of flashing a highlight; the :focus-visible outline is for keyboards only */
+a:active, button:active { opacity: .7; }
+.reel.dragging a { opacity: 1; }
+.btn, .logo, nav a, .links a { user-select: none; -webkit-user-select: none; }
