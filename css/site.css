@@ -53,25 +53,24 @@ h2 { font-size: clamp(30px, 4vw, 44px); font-weight: 800; margin-bottom: 12px; }
 .btn.big { min-height: 56px; padding: 0 34px; font-size: 17px; }
 
 /* intro */
-.intro { padding-block: 72px 56px; }
+.intro { padding-block: 72px 0; }
 .intro p { color: var(--mut); font-size: 20px; margin: 20px auto 30px; max-width: 30em; }
 
-/* the moving row of projects under the intro; js/site.js sets each item's position */
-.reel { --item: 200px; position: relative; max-width: 1800px; height: calc(var(--item) * 16 / 9 + 44px); margin: 0 auto 80px; overflow: hidden; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+/* the staggered row of projects under the intro: four in view, moving right to left.
+   js/site.js sets each item's position. --edge is the strip where they fade in and out. */
+.reel { --gap: 16px; --edge: 32px; position: relative; max-width: 824px; margin: 56px auto 80px; overflow: hidden; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
 .reel.dragging { cursor: grabbing; }
 .reel.dragging a { pointer-events: none; }
-.reel-item { position: absolute; top: 0; left: 50%; width: var(--item); margin-left: calc(var(--item) / -2); text-align: center; text-decoration: none; font-size: 15px; font-weight: 600; will-change: transform; -webkit-touch-callout: none; }
+.reel-item { display: block; position: absolute; top: 0; left: 0; width: calc((100% - 2 * var(--edge) - 3 * var(--gap)) / 4); will-change: transform; -webkit-touch-callout: none; }
+.reel-item:nth-child(odd) { top: 20px; }
+/* the first one sits in the normal flow to give the row its height */
+.reel-item:first-child { position: relative; top: 0; margin-top: 20px; }
+.reel-item .phone { transition: border-color .2s; }
+.reel-item:hover .phone { border-color: var(--mut); }
 .reel-item:focus-visible { outline: none; }
 .reel-item:focus-visible .phone { border-color: var(--lav); }
-.reel-item .phone { margin-bottom: 10px; transition: border-color .2s; }
-.reel-item:hover .phone { border-color: var(--mut); }
-.reel::before, .reel::after { content: ""; position: absolute; z-index: 1; inset: 0 auto 0 0; width: 12%; background: linear-gradient(90deg, var(--bg), transparent); pointer-events: none; }
+.reel::before, .reel::after { content: ""; position: absolute; z-index: 1; inset: 0 auto 0 0; width: var(--edge); background: linear-gradient(90deg, var(--bg), transparent); pointer-events: none; }
 .reel::after { inset: 0 0 0 auto; transform: scaleX(-1); }
-.reel-btn { position: absolute; z-index: 2; top: calc(var(--item) * 8 / 9 - 23px); left: 20px; width: 46px; height: 46px; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
-.reel-btn.next { left: auto; right: 20px; }
-.reel-btn:hover { border-color: var(--mut); }
-.reel-btn svg { display: block; width: 20px; height: 20px; margin: auto; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-@media (hover: none) { .reel-btn { display: none; } }
 
 /* a phone-shaped preview */
 .phone { position: relative; display: block; border-radius: 22px; overflow: hidden; border: 3px solid #2a2a30; background: #000; aspect-ratio: 9 / 16; }
@@ -123,8 +122,8 @@ footer nav { flex-wrap: wrap; justify-content: center; gap: 10px 22px; }
 }
 @media (max-width: 600px) {
   nav.top { display: none; }
-  .intro { padding-block: 48px 40px; }
-  .reel { --item: 164px; margin-bottom: 60px; }
+  .intro { padding-top: 48px; }
+  .reel { --gap: 8px; --edge: 20px; margin-block: 40px 60px; }
   .phone { border-radius: 14px; border-width: 2px; }
   .cards { gap: 32px 14px; }
   .card { flex-basis: calc((100% - 14px) / 2); }

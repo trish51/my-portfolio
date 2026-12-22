@@ -1,6 +1,6 @@
-// The moving row under the intro. It's built from the project cards, so a new
-// card shows up here too. It drifts by itself, stops under the mouse, and can
-// be dragged, swiped or stepped with the arrows. Tapping a preview opens it.
+// The staggered row under the intro. It's built from the project cards, so a new
+// card shows up here too. It moves right to left by itself, stops under the
+// mouse, and can be dragged or swiped. Tapping a preview opens it.
 {
   const reel = document.getElementById('reel');
   const shuffle = a => {
@@ -11,12 +11,14 @@
     return a;
   };
 
-  // Random order on every visit, but the projects hidden behind "Show all" take
-  // the middle, so the first view isn't the same four that sit in Projects.
-  const hidden = shuffle([...document.querySelectorAll('#proj-cards .card.more')]);
-  const shown = shuffle([...document.querySelectorAll('#proj-cards .card:not(.more)')]);
-  const half = Math.ceil(hidden.length / 2);
-  const cards = [...hidden.slice(0, half), ...shown, ...hidden.slice(half)];
+  // Random order on every visit, starting with the projects hidden behind "Show
+  // all", so the first view isn't the same four that sit in Projects.
+  const cards = [
+    ...shuffle([...document.querySelectorAll('#proj-cards .card.more')]),
+    ...shuffle([...document.querySelectorAll('#proj-cards .card:not(.more)')]),
+  ];
+  // High, low, high, low only loops cleanly with an even number.
+  if (cards.length % 2) cards.pop();
 
   const items = cards.map(card => {
     const from = card.querySelector('a.phone');
@@ -29,31 +31,31 @@
     item.setAttribute('aria-label', from.getAttribute('aria-label'));
     const phone = document.createElement('span');
     phone.className = 'phone';
-    phone.append(...[...from.children].map(c => c.cloneNode(true)));
-    item.append(phone, card.querySelector('h3').textContent);
+    phone.append(from.querySelector('video').cloneNode());
+    item.append(phone);
     reel.append(item);
     return item;
   });
 
   const DRIFT = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : -28; // px per second
-  const GAP = 18;
-  let step, total, width;
+  let step, total, edge;
   let pos = 0, speed = DRIFT, goal = null;
   let hovering = false, focused = false, drag = null, moved = false;
 
-  const wrap = x => ((x + total / 2) % total + total) % total - total / 2;
+  // Left edge of item i. Once it's fully out on the left it rejoins on the right.
+  const place = i => {
+    const min = -step;
+    return ((i * step + pos + edge - min) % total + total) % total + min;
+  };
   const draw = () => {
-    items.forEach((item, i) => {
-      const x = wrap(i * step + pos);
-      const scale = 1 - 0.14 * Math.min(1, Math.abs(x) / (width / 2));
-      item.style.transform = `translateX(${x.toFixed(2)}px) scale(${scale.toFixed(4)})`;
-    });
+    items.forEach((item, i) => { item.style.transform = `translateX(${place(i).toFixed(2)}px)`; });
   };
   const measure = () => {
     const ratio = step ? pos / step : 0;
-    step = items[0].offsetWidth + GAP;
+    const css = getComputedStyle(reel);
+    edge = parseFloat(css.getPropertyValue('--edge'));
+    step = items[0].getBoundingClientRect().width + parseFloat(css.getPropertyValue('--gap'));
     total = step * items.length;
-    width = reel.clientWidth;
     pos = ratio * step;
     goal = null;
     draw();
@@ -78,23 +80,6 @@
     frame = requestAnimationFrame(tick);
   };
 
-  const nudge = dir => {
-    const from = goal ?? pos;
-    goal = Math.round((from + dir * step) / step) * step;
-  };
-  for (const [name, label, dir, path] of [
-    ['prev', 'Previous project', 1, 'M15 5l-7 7 7 7'],
-    ['next', 'Next project', -1, 'M9 5l7 7-7 7'],
-  ]) {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = `reel-btn ${name}`;
-    btn.setAttribute('aria-label', label);
-    btn.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`;
-    btn.addEventListener('click', () => nudge(dir));
-    reel.append(btn);
-  }
-
   reel.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hovering = true; });
   reel.addEventListener('pointerleave', () => { hovering = false; });
   reel.addEventListener('focusin', e => {
@@ -102,13 +87,13 @@
     focused = true;
     reel.scrollLeft = 0; // the browser may scroll the row itself to show the focused link
     const i = items.indexOf(e.target);
-    if (i >= 0) goal = pos - wrap(i * step + pos);
+    if (i >= 0) goal = pos + edge - place(i);
   });
   reel.addEventListener('focusout', () => { focused = false; });
 
   reel.addEventListener('dragstart', e => e.preventDefault());
   reel.addEventListener('pointerdown', e => {
-    if (e.button !== 0 || e.target.closest('.reel-btn')) return;
+    if (e.button !== 0) return;
     drag = { id: e.pointerId, startX: e.clientX, x: e.clientX, t: e.timeStamp };
     moved = false;
     speed = 0;
